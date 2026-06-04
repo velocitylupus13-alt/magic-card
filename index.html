@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts Student ID Generator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IM+Fell+English&display=swap');
+        :root { --red: #741b1b; --gold: #c39b23; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'IM Fell English', serif; background-color: #0f0c08; color: #e6d7b3; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; }
+        .wrapper { width: 100%; max-width: 420px; background: #14100b; border: 2px solid #3d2f21; border-radius: 12px; padding: 20px; }
+        h2 { font-family: 'Cinzel', serif; color: var(--gold); text-align: center; margin-bottom: 15px; border-bottom: 2px solid var(--red); padding-bottom: 6px; }
+        .box { margin-bottom: 12px; }
+        label { display: block; font-size: 0.8rem; margin-bottom: 4px; color: var(--gold); font-family: 'Cinzel', serif; }
+        input { width: 100%; padding: 10px; background: #231a10; border: 1px solid #523f2b; border-radius: 6px; color: #fff; }
+        .btn { display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, var(--red) 0%, #400a0a 100%); border: 1px solid var(--gold); color: var(--gold); font-family: 'Cinzel', serif; font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 15px; }
+        .id-card { margin-top: 20px; position: relative; width: 100%; aspect-ratio: 1 / 1.45; background-color: #e6d7b3; border: 10px double #5a4422; padding: 15px; color: #2c2519; display: none; flex-direction: column; }
+        .card-header { text-align: center; border-bottom: 2px solid rgba(102, 0, 0, 0.25); padding-bottom: 5px; margin-bottom: 10px; }
+        .card-header h1 { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--red); }
+        .card-body { display: flex; gap: 12px; margin-bottom: 10px; }
+        .photo-frame { width: 115px; height: 150px; border: 3px double #5a4422; background: #dcd0b4; overflow: hidden; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .details { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+        .row { border-bottom: 1px dotted rgba(90, 68, 34, 0.4); }
+        .lbl { font-family: 'Cinzel', serif; font-size: 0.55rem; color: #7a6240; }
+        .val { font-size: 1.05rem; color: #1a130b; font-weight: 600; }
+        .val.name { font-family: 'Cinzel', serif; color: var(--red); }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <h2>Hogwarts Card Creator</h2>
+    <form id="wForm">
+        <div class="box"><label>Full Name</label><input type="text" id="wName" value="Pavan Kumar" required></div>
+        <div class="box"><label>Age</label><input type="number" id="wAge" value="13" required></div>
+        <div class="box"><label>Select Photo</label><input type="file" id="wPhoto" accept="image/*" required></div>
+        <button type="submit" class="btn">⚡ CAST SPELL ⚡</button>
+    </form>
+    <div class="id-card" id="magicalCard">
+        <div class="card-header"><h1>HOGWARTS SCHOOL</h1><p style="font-size:0.6rem; letter-spacing:2px; color:#555;">OF WITCHCRAFT & WIZARDRY</p></div>
+        <div class="card-body">
+            <div class="photo-frame"><img id="cardImage" src=""></div>
+            <div class="details">
+                <div class="row"><div class="lbl">Name</div><div class="val name" id="cardName">Pavan Kumar</div></div>
+                <div class="row"><div class="lbl">Age</div><div class="val" id="cardAge">13</div></div>
+                <div class="row"><div class="lbl">House</div><div class="val" style="color:var(--red);">Gryffindor</div></div>
+            </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;"><div class="row"><div class="lbl">Year</div><div class="val">First Year</div></div><div class="row"><div class="lbl">Blood</div><div class="val">Phoenix</div></div></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:5px;"><div class="row"><div class="lbl">Patronus</div><div class="val">Deer</div></div><div class="row"><div class="lbl">Wand</div><div class="val" style="font-size:0.75rem;">Walnut, 10¾"</div></div></div>
+    </div>
+</div>
+<script>
+    document.getElementById('wPhoto').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) { document.getElementById('cardImage').src = event.target.result; };
+            reader.readAsDataURL(file);
+        }
+    });
+    document.getElementById('wForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('cardName').innerText = document.getElementById('wName').value;
+        document.getElementById('cardAge').innerText = document.getElementById('wAge').value;
+        document.getElementById('magicalCard').style.display = 'flex';
+    });
+</script>
+</body>
+</html>
